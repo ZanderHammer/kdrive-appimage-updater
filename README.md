@@ -4,7 +4,7 @@
 
 One-click updater for the [Infomaniak kDrive](https://www.infomaniak.com/de/anwendungen/kdrive-herunterladen) AppImage on Linux.
 
-Adds a menu entry **Update kDrive** that opens Konsole and, without any interaction:
+Adds a menu entry **Update kDrive** that opens your default terminal and, without any interaction:
 
 1. asks `https://www.infomaniak.com/drive/latest` for the newest Linux version,
 2. downloads it (only if newer than the installed one),
@@ -16,7 +16,7 @@ Adds a menu entry **Update kDrive** that opens Konsole and, without any interact
 ## Requirements
 
 - kDrive AppImage in `~/Applications`, managed by [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher) (`ail-cli`)
-- `curl`, `jq`, `konsole` (KDE)
+- `curl`, `jq`, any desktop with a default terminal (KDE, GNOME, …)
 
 ## Install
 
