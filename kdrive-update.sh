@@ -9,8 +9,17 @@ ENTRIES=("$HOME/.local/share/applications/kDrive.desktop" "$HOME/.config/autosta
 # German if the locale is German, English otherwise.
 lang=${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}
 say() { if [[ $lang == de* ]]; then echo "$1"; else echo "$2"; fi; }
+# Visible countdown so it is clear the window closes by itself.
+close_in() {
+    echo
+    for ((i = $1; i > 0; i--)); do
+        printf '\r%s' "$(say "Fenster schließt automatisch in $i s ..." "Window closes automatically in $i s ...")   "
+        sleep 1
+    done
+    echo
+}
 
-trap 'echo; say "FEHLER: Update abgebrochen (Zeile $LINENO). Fenster schließt in 15 s." "ERROR: update aborted (line $LINENO). Window closes in 15 s."; sleep 15' ERR
+trap 'echo; say "FEHLER: Update abgebrochen (Zeile $LINENO)." "ERROR: update aborted (line $LINENO)."; close_in 15' ERR
 
 say "==> Suche nach neuer kDrive-Version ..." "==> Checking for a new kDrive version ..."
 json=$(curl -fsSL "$API")
@@ -25,8 +34,8 @@ current=$(basename "${old:-kDrive-none-}" | cut -d- -f2)
 say "    installiert: $current   verfügbar: $remote" "    installed: $current   available: $remote"
 
 if [[ $current == "$remote" ]]; then
-    say "==> kDrive ist aktuell." "==> kDrive is up to date."
-    sleep 5
+    say "==> kDrive ist aktuell, nichts zu tun." "==> kDrive is up to date, nothing to do."
+    close_in 5
     exit 0
 fi
 
@@ -72,5 +81,5 @@ else
     say "    WARNUNG: kDrive scheint nicht zu laufen." "    WARNING: kDrive does not seem to be running."
 fi
 
-say "==> Fertig: kDrive $remote installiert. Fenster schließt in 5 s." "==> Done: kDrive $remote installed. Window closes in 5 s."
-sleep 5
+say "==> Fertig: kDrive $remote installiert." "==> Done: kDrive $remote installed."
+close_in 5
