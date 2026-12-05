@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=kDrive aktualisieren
+Name[en]=Update kDrive
+Comment=Neueste kDrive-AppImage laden und die alte ersetzen
+Exec=konsole -e @BIN@
+Icon=system-software-update
+Terminal=false
+Categories=Utility;
