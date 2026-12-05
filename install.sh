@@ -6,4 +6,4 @@ mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
 ln -sf "$dir/kdrive-update.sh" "$bin"
 sed "s|@BIN@|$bin|" "$dir/kdrive-update.desktop" > "$HOME/.local/share/applications/kdrive-update.desktop"
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
-echo "Installiert: Menüeintrag 'kDrive aktualisieren'"
+if [[ ${LANG:-} == de* ]]; then echo "Installiert: Menüeintrag 'kDrive aktualisieren'"; else echo "Installed: menu entry 'Update kDrive'"; fi

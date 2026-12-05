@@ -1,8 +1,10 @@
 # kdrive-appimage-updater
 
+🇩🇪 [Deutsche Version](README.de.md)
+
 One-click updater for the [Infomaniak kDrive](https://www.infomaniak.com/de/anwendungen/kdrive-herunterladen) AppImage on Linux.
 
-Adds a menu entry **kDrive aktualisieren** that opens Konsole and, without any interaction:
+Adds a menu entry **Update kDrive** that opens Konsole and, without any interaction:
 
 1. asks `https://www.infomaniak.com/drive/latest` for the newest Linux version,
 2. downloads it (only if newer than the installed one),
@@ -25,6 +27,8 @@ cd kdrive-appimage-updater
 ```
 
 Or run `kdrive-update` from a terminal.
+
+The script and menu entry speak German or English, depending on your system language.
 
 ## License
 

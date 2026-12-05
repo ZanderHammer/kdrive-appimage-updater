@@ -1,8 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=kDrive aktualisieren
-Name[en]=Update kDrive
-Comment=Neueste kDrive-AppImage laden und die alte ersetzen
+Name=Update kDrive
+Name[de]=kDrive aktualisieren
+Comment=Download the latest kDrive AppImage and replace the old one
+Comment[de]=Neueste kDrive-AppImage laden und die alte ersetzen
 Exec=konsole -e @BIN@
 Icon=system-software-update
 Terminal=false
